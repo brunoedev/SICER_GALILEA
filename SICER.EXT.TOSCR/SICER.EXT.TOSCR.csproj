@@ -1,0 +1,362 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{67C63449-35AB-4190-A089-997369EC31AF}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SICER.EXT.TOSCR</RootNamespace>
+    <AssemblyName>SICER.EXT.TOSCR</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\APLICACIONES SICER\TEST\SICER.EXT.TOSCR\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>5</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>SICER.EXT.TOSCR.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=2.0.12.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.12\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net.Ext.Json, Version=2.0.9.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.Ext.Json.2.0.9.1\lib\net452\log4net.Ext.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=106.11.7.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.11.7\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="SAPBusinessOneSDK, Version=1.0.0.1, Culture=neutral, PublicKeyToken=c7c3cb60e45d119f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\sap\SAP Business One\SAPBusinessOneSDK.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http.Extensions">
+      <HintPath>..\packages\System.Net.Http.Formatting.Extension.5.2.3.0\lib\System.Net.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\System.Net.Http.Formatting.Extension.5.2.3.0\lib\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Primitives">
+      <HintPath>..\packages\System.Net.Http.Formatting.Extension.5.2.3.0\lib\System.Net.Http.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Herramientas\AppProcessHelper.cs" />
+    <Compile Include="Herramientas\ImportToWords.cs" />
+    <Compile Include="Herramientas\Logger.cs" />
+    <Compile Include="Herramientas\RestCall.cs" />
+    <Compile Include="Herramientas\SecurityHelper.cs" />
+    <Compile Include="Herramientas\SicerSecurityHelper.cs" />
+    <Compile Include="Herramientas\Useful.cs" />
+    <Compile Include="Libreria\Attributes\StringValueAttribute.cs" />
+    <Compile Include="Libreria\DaoApi\PeriodsCategoryDAO.cs" />
+    <Compile Include="Libreria\Dao\ActivityDAO.cs" />
+    <Compile Include="Libreria\Dao\AddFieldDAO.cs" />
+    <Compile Include="Libreria\Dao\BPartnerDAO.cs" />
+    <Compile Include="Libreria\Dao\CategoryDAO.cs" />
+    <Compile Include="Libreria\Dao\CompanyDAO.cs" />
+    <Compile Include="Libreria\Dao\CurrencyDAO.cs" />
+    <Compile Include="Libreria\Dao\ExpenseDAO.cs" />
+    <Compile Include="Libreria\Dao\ExpReportDAO.cs" />
+    <Compile Include="Libreria\Dao\ExpRepoTraceDAO.cs" />
+    <Compile Include="Libreria\Dao\ExpTraceDAO.cs" />
+    <Compile Include="Libreria\Dao\FileDAO.cs" />
+    <Compile Include="Libreria\Dao\FundDAO.cs" />
+    <Compile Include="Libreria\Dao\FundRefundDAO.cs" />
+    <Compile Include="Libreria\Dao\FundReqDAO.cs" />
+    <Compile Include="Libreria\Dao\FundReqTraceDAO.cs" />
+    <Compile Include="Libreria\Dao\FundTransacDAO.cs" />
+    <Compile Include="Libreria\Dao\NotificationsDAO.cs" />
+    <Compile Include="Libreria\Dao\PolicyDAO.cs" />
+    <Compile Include="Libreria\Dao\SeriesDocTypeDAO.cs" />
+    <Compile Include="Libreria\Dao\TaxDAO.cs" />
+    <Compile Include="Libreria\Dao\TpFundDAO.cs" />
+    <Compile Include="Libreria\Dao\TpFundTransacDAO.cs" />
+    <Compile Include="Libreria\Dao\UserAccountDAO.cs" />
+    <Compile Include="Libreria\Dao\UserDAO.cs" />
+    <Compile Include="Libreria\Dao\UserRolPermDAO.cs" />
+    <Compile Include="Libreria\Dao\WorkflowDAO.cs" />
+    <Compile Include="Libreria\Domains\Account.cs" />
+    <Compile Include="Libreria\Domains\AddField.cs" />
+    <Compile Include="Libreria\Domains\AddFieldDetail.cs" />
+    <Compile Include="Libreria\Domains\BPartner.cs" />
+    <Compile Include="Libreria\Domains\Category.cs" />
+    <Compile Include="Libreria\Domains\Company.cs" />
+    <Compile Include="Libreria\Domains\CostCenter.cs" />
+    <Compile Include="Libreria\Domains\Currency.cs" />
+    <Compile Include="Libreria\Domains\Expense.cs" />
+    <Compile Include="Libreria\Domains\ExpReport.cs" />
+    <Compile Include="Libreria\Domains\ExpRepoTrace.cs" />
+    <Compile Include="Libreria\Domains\ExpTrace.cs" />
+    <Compile Include="Libreria\Domains\File.cs" />
+    <Compile Include="Libreria\Domains\Fund.cs" />
+    <Compile Include="Libreria\Domains\FundRefund.cs" />
+    <Compile Include="Libreria\Domains\FundReqTrace.cs" />
+    <Compile Include="Libreria\Domains\FundRequest.cs" />
+    <Compile Include="Libreria\Domains\FundTransac.cs" />
+    <Compile Include="Libreria\Domains\FundTransacDet.cs" />
+    <Compile Include="Libreria\Domains\Permission.cs" />
+    <Compile Include="Libreria\Domains\Policy.cs" />
+    <Compile Include="Libreria\Domains\Rol.cs" />
+    <Compile Include="Libreria\Domains\SeriesDocType.cs" />
+    <Compile Include="Libreria\Domains\SeriesNumber.cs" />
+    <Compile Include="Libreria\Domains\ServiceActivity.cs" />
+    <Compile Include="Libreria\Domains\Tax.cs" />
+    <Compile Include="Libreria\Domains\TpFund.cs" />
+    <Compile Include="Libreria\Domains\TpFundTransac.cs" />
+    <Compile Include="Libreria\Domains\TpFundTransDet.cs" />
+    <Compile Include="Libreria\Domains\User.cs" />
+    <Compile Include="Libreria\Domains\UserAccount.cs" />
+    <Compile Include="Libreria\Domains\UserPolicy.cs" />
+    <Compile Include="Libreria\Domains\UserRolPerm.cs" />
+    <Compile Include="Libreria\Domains\Workflow.cs" />
+    <Compile Include="Libreria\DTOs\AuditResponse.cs" />
+    <Compile Include="Libreria\DTOs\DeleteModel.cs" />
+    <Compile Include="Libreria\DTOs\ResponseDTO.cs" />
+    <Compile Include="Libreria\DTOs\ResponseModel.cs" />
+    <Compile Include="Libreria\DTOs\TpFundGetCommitTpBalanceModel.cs" />
+    <Compile Include="Libreria\Enums\Domains\ActivityEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\AddFieldEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\ExpenseEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\ExpenseTraceEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\ExpReportEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\ExpRepoTraceEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundRefundEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundReqTraceEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundRequestEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundTransacDetEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\FundTransacEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\RolesEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\SeriesNumberEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\TpFundEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\TpFundTransDetEnums.cs" />
+    <Compile Include="Libreria\Enums\Domains\TpFundTransEnums.cs" />
+    <Compile Include="Libreria\Enums\Others\BoDataServerTypes.cs" />
+    <Compile Include="Libreria\Enums\Others\DashboardsEnums.cs" />
+    <Compile Include="Libreria\Enums\Others\FundAlertEnums.cs" />
+    <Compile Include="Libreria\Enums\Others\SicerProjectsEnums.cs" />
+    <Compile Include="Libreria\Enums\Others\TypeMessageEnum.cs" />
+    <Compile Include="Libreria\Enums\SAPSL\BoYesNoEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\aNotificationMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\aSAPB1MethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bActivityMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bAddFieldMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bBpartnerMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bCategoryMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bCompanyMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bCostCenterMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bCurrencyMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bExpenseMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bExpReportMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bExpRepoTraceMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bExpTraceMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFileMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFundMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFundRefundMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFundReqMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFundReqTraceMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bFundTransacMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bPermissionMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bPolicyMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bRolMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bSeriesDocTypeMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bTaxMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bTpFundMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bTpFundTransacMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bUserAccountMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bUserMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bUserRolPermMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\bWorkflowMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\oExpReportMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\oFundMethodEnum.cs" />
+    <Compile Include="Libreria\Enums\UriColl\oUserMethodEnum.cs" />
+    <Compile Include="Libreria\Exception\FundException.cs" />
+    <Compile Include="Libreria\Exception\SicerException.cs" />
+    <Compile Include="Libreria\Extensions\DateTimeExtensions.cs" />
+    <Compile Include="Libreria\Extensions\DecimalExtensions.cs" />
+    <Compile Include="Libreria\Extensions\EnumExtensions.cs" />
+    <Compile Include="Libreria\Extensions\GenericExtensions.cs" />
+    <Compile Include="Libreria\Extensions\PagingExtensions.cs" />
+    <Compile Include="Libreria\Extensions\StringExtensions.cs" />
+    <Compile Include="Libreria\Helpers\ApiHelper.cs" />
+    <Compile Include="Libreria\Helpers\HttpClientApiResult.cs" />
+    <Compile Include="Libreria\Models\Dashboards\DashboardType1.cs" />
+    <Compile Include="Libreria\Models\Dashboards\DashboardType2.cs" />
+    <Compile Include="Libreria\Models\Dashboards\DashboardType3.cs" />
+    <Compile Include="Libreria\Models\FundAlert.cs" />
+    <Compile Include="Libreria\Models\FundModelView.cs" />
+    <Compile Include="Libreria\Models\ICompany.cs" />
+    <Compile Include="Libreria\Models\IExpense.cs" />
+    <Compile Include="Libreria\Models\IExpReport.cs" />
+    <Compile Include="Libreria\Models\IFund.cs" />
+    <Compile Include="Libreria\Models\IFundRefund.cs" />
+    <Compile Include="Libreria\Models\IFundRequest.cs" />
+    <Compile Include="Libreria\Models\ITpFund.cs" />
+    <Compile Include="Libreria\Models\IUser.cs" />
+    <Compile Include="Libreria\Models\MailModel.cs" />
+    <Compile Include="Libreria\Models\ParamModel.cs" />
+    <Compile Include="Libreria\Models\Reporting\SpecificReports.cs" />
+    <Compile Include="Libreria\Models\Reporting\StandardRpt1.cs" />
+    <Compile Include="Libreria\Models\Reporting\StandardRpt2.cs" />
+    <Compile Include="Libreria\Models\Reporting\StandardRpt3.cs" />
+    <Compile Include="Libreria\Models\Reporting\StandardRpt4.cs" />
+    <Compile Include="Libreria\Models\Reporting\TpFundRpt1.cs" />
+    <Compile Include="Libreria\Models\Reporting\TpFundRpt2.cs" />
+    <Compile Include="Libreria\Models\Reporting\TpFundRpt3.cs" />
+    <Compile Include="Libreria\Models\RequestDetailModel.cs" />
+    <Compile Include="Libreria\Models\ResetPassword.cs" />
+    <Compile Include="Libreria\Models\ResponseModel.cs" />
+    <Compile Include="Libreria\Models\ReturnFundModel.cs" />
+    <Compile Include="Libreria\Models\ReviewResultModel.cs" />
+    <Compile Include="Libreria\Models\ServiceActivityModel.cs" />
+    <Compile Include="Libreria\ModelViewApi\MPeriodsCategory.cs" />
+    <Compile Include="Libreria\SAP\Commons\RestCall.cs" />
+    <Compile Include="Libreria\SAP\DIAPI\DIAPIConnection.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Dao\LocalizationDAO.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Dao\PurchaseInvoiceDAO.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Domains\Localization.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Domains\SearchPurchaseInvoiceResult.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Exception\ErrorResponseModel.cs" />
+    <Compile Include="Libreria\SAP\oDataWebApi\Exception\oDataExceptionHandler.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\BusinessPartnerDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\CreditNoteDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\CurrencyRateDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\IncomingPaymentDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\InvoiceDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\JournalEntryDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\LoginDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\PurchaseInvoiceDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\QueryServiceLayer.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\SCR_OITR_DAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\ServiceLayerConnection.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Dao\VendorPaymentDAO.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\%40SCR_OITR.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\Billofexchange.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\BusinessPartners.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\CashFlowAssignments.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\CreditNotes.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\CurrencyRate.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\DocumentLines.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\IncomingPayments.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\Invoices.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\JournalEntries.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\Login.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\PurchaseInvoices.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\QueryServiceLayerBody.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Domains\VendorPayments.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Exception\ErrorResponseModel.cs" />
+    <Compile Include="Libreria\SAP\ServiceLayer\Exception\ExceptionHandler.cs" />
+    <Compile Include="Libreria\SAP\SharedModels\GetPaymentByDocumentIdData.cs" />
+    <Compile Include="Libreria\SAP\SharedModels\GetSAPPendingInternalReconciliationsData.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\Account.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\BusinessPartner.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\ChargeDet.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\Currency.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\GetPeriodCategoryResult.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\IncomingPayment.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\Localization.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\Project.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\PurchaseInvoice.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Domains\Series.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Exception\ErrorResponseModel.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\Exception\XsExceptionHandler.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\BusinessPartnerXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\ChargeDetXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\CurrencyXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\IncomingPaymentXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\InternalReconciliationsXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\LocalizationXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\PeriodCategoryXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\ProjectXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\PurchaseInvoiceXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\SeriesXS.cs" />
+    <Compile Include="Libreria\SAP\XSEngine\XsMethods\VendorPaymentXS.cs" />
+    <Compile Include="Modelos\PurchaseInvoice.cs" />
+    <Compile Include="Procesos\ControlDeCuentasPorPagar.cs" />
+    <Compile Include="Procesos\MantenimientoDeFondosDeCliente.cs" />
+    <Compile Include="Procesos\ReplicacionDeCompensaciones.cs" />
+    <Compile Include="Procesos\TransferenciaEntreFondos.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
